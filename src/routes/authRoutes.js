@@ -3,37 +3,21 @@ import { Router } from 'express';
 import {
   loginUserSchem,
   registerUserSchema,
-  requestResetEmailSchema,
-  resetPasswordSchema,
 } from '../validations/authValidation.js';
 import {
   loginUser,
   logoutUser,
   refreshUserSession,
   registerUser,
-  requestResetEmail,
-  resetPassword,
 } from '../controllers/authController.js';
 const authRoutes = Router();
 
-authRoutes.post('/auth/register', celebrate(registerUserSchema), registerUser);
+authRoutes.post('/register', celebrate(registerUserSchema), registerUser);
 
-authRoutes.post('/auth/login', celebrate(loginUserSchem), loginUser);
+authRoutes.post('/login', celebrate(loginUserSchem), loginUser);
 
-authRoutes.post('/auth/logout', logoutUser);
+authRoutes.post('/logout', logoutUser);
 
-authRoutes.post('/auth/refresh', refreshUserSession);
-
-authRoutes.post(
-  '/auth/reset-Email',
-  celebrate(requestResetEmailSchema),
-  requestResetEmail,
-);
-
-authRoutes.post(
-  '/auth/reset-password',
-  celebrate(resetPasswordSchema),
-  resetPassword,
-);
+authRoutes.post('/refresh', refreshUserSession);
 
 export default authRoutes;
